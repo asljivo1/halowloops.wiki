@@ -38,27 +38,27 @@ Gurobi solver can be used to solve (Mixed) Integer Linear Programming problems i
     sudo cp $HOME/gurobi900/linux64/lib/libgurobi90.so /usr/local/lib/
     sudo cp $HOME/gurobi900/linux64/include/gurobi_c++.h /usr/local/include/
     sudo cp $HOME/gurobi900/linux64/include/gurobi_c.h /usr/local/include/
-```
+    ```
 
-8. In ns-3, edit src/wscript. In function `configure(conf)` after `conf.env.append_value(‘NS3_MODULE_PATH’, blddir)` add the following lines:
+8. In ns-3, edit `src/wscript`. In function `configure(conf)` after `conf.env.append_value(‘NS3_MODULE_PATH’, blddir)` add the following lines:
 
-   ```
-conf.env.append_value(‘SHLIB_MARKER’, ‘-Wl,--no-as-needed,-lglpk,-lm,-lgurobi_c++,-lgurobi81’)
-conf.env[‘gurobi’] = conf.check(mandatory = True, lib = ‘gurobi_c++’, uselib_store=’gurobi’)
-have_gurobi = conf.check_nonfatal(header_name=’gurobi_c++.h’, define_name = ‘HAVE_GUROBI’, use=’gurobi’)
-   ```
+    ```
+    conf.env.append_value(‘SHLIB_MARKER’, ‘-Wl,--no-as-needed,-lglpk,-lm,-lgurobi_c++,-lgurobi81’)
+    conf.env[‘gurobi’] = conf.check(mandatory = True, lib = ‘gurobi_c++’, uselib_store=’gurobi’)
+    have_gurobi = conf.check_nonfatal(header_name=’gurobi_c++.h’, define_name = ‘HAVE_GUROBI’, use=’gurobi’)
+    ```
 
 9. Install glpk if not installed with:
 
-```
-sudo apt-get -y install glpk-utils libglpk-dev glpk-doc python-glpk
-```
+    ```
+    sudo apt-get -y install glpk-utils libglpk-dev glpk-doc python-glpk
+    ```
 
 10. Configure and build the ns-3 project with
 
-```
-CXXFLAGS=”-std=c++11 –O0 –ggdb –g3” ./waf configure –build-profile=debug –disaable-examples –disable-tests
-./waf
-```
+    ```
+    CXXFLAGS=”-std=c++11 –O0 –ggdb –g3” ./waf configure –build-profile=debug –disaable-examples –disable-tests
+    ./waf
+    ```
 
 Note that when using both Gurobi and Coap, first link the CoAP library, configure and build the project. Then, add the Gurobi library using the 10 steps above, configure and build again. If both are linked in parallel, some errors might arrise.
