@@ -1,3 +1,5 @@
+# Installation instructions for CoAP support
+
 To use the libcoap C library within ns-3, i.e. use CoapClient and CoapServer objects within ns-3, it is neccessary to use the libcoap library version from https://github.com/asljivo1/libcoap.git where sockets from the library and ns-3 are connected. 
 
 To install libcoap library, follow the instructions below:
