@@ -25,6 +25,7 @@ Gurobi solver can be used to solve (Mixed) Integer Linear Programming problems i
     cd gurobi900/linux64/
     grbgetkey <KEY>
     ```
+   When prompted "In which directory would you like to store the Gurobi license key file?", hit enter.
 
 6. If you use Gurobi version 8.1.1 or older, in `$HOME/gurobi811/linux64/src/build` directory edit `Makefile` to include the compile flag `-fPIC` to create a shared object.  Gurobi version 9.0 includes this flag by default, so there is no need to add it manually.
 
