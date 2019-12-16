@@ -11,7 +11,7 @@ Gurobi solver can be used to solve (Mixed) Integer Linear Programming problems i
 3. Append the following lines to `$HOME/.bashrc` file:
 
     ``` 
-    export GUROBI_HOME="${HOME}/gurobi811/linux64"
+    export GUROBI_HOME="${HOME}/gurobi900/linux64"
     export PATH="${PATH}:${GUROBI_HOME}/bin"
     export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${GUROBI_HOME}/lib"
     export GRB_LICENSE_FILE="$HOME/gurobi.lic"
