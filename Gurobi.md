@@ -44,7 +44,7 @@ Gurobi solver can be used to solve (Mixed) Integer Linear Programming problems i
 8. In ns-3, edit `src/wscript`. In function `configure(conf)` after `conf.env.append_value(‘NS3_MODULE_PATH’, blddir)` add the following lines:
 
     ```
-    conf.env.append_value(‘SHLIB_MARKER’, ‘-Wl,--no-as-needed,-lglpk,-lm,-lgurobi_c++,-lgurobi81’)
+    conf.env.append_value(‘SHLIB_MARKER’, ‘-Wl,--no-as-needed,-lglpk,-lm,-lgurobi_c++,-lgurobi90’)
     conf.env[‘gurobi’] = conf.check(mandatory = True, lib = ‘gurobi_c++’, uselib_store=’gurobi’)
     have_gurobi = conf.check_nonfatal(header_name=’gurobi_c++.h’, define_name = ‘HAVE_GUROBI’, use=’gurobi’)
     ```
